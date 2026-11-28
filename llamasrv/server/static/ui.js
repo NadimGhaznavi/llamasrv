@@ -16,6 +16,8 @@ function settings() {
     http_port: Number(form.elements.http_port.value),
     llm_port: Number(form.elements.llm_port.value),
     context_size: Number(form.elements.context_size.value),
+    reasoning: form.elements.reasoning.checked,
+    reasoning_budget: Number(form.elements.reasoning_budget.value),
     metrics: form.elements.metrics.checked,
     jinja: form.elements.jinja.checked,
     model: form.elements.model.value,

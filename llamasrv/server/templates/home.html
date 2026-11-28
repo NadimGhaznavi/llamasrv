@@ -37,6 +37,9 @@
           <p class="help" id="port-help">{{ t(text.UI_PORT_HELP) }}</p>
           <div class="section-label">{{ t(text.UI_INFERENCE) }}</div>
           <div class="setting-row"><label for="context_size">{{ t(text.UI_CONTEXT) }}</label><div class="context-input"><input id="context_size" name="context_size" type="number" min="1" step="1" required value="{{ settings.context_size }}"><span>{{ t(text.UI_TOKENS) }}</span></div></div>
+          <div class="toggle-row"><div><label for="reasoning">{{ t(text.UI_REASONING) }}</label><p class="help" id="reasoning-help">{{ t(text.UI_REASONING_HELP) }}</p></div><input id="reasoning" name="reasoning" type="checkbox" role="switch" aria-describedby="reasoning-help"{% if settings.reasoning %} checked{% endif %}></div>
+          <div class="setting-row"><label for="reasoning_budget">{{ t(text.UI_REASONING_BUDGET) }}</label><div class="context-input"><input id="reasoning_budget" name="reasoning_budget" type="number" min="-1" step="1" required value="{{ settings.reasoning_budget }}" aria-describedby="reasoning-budget-help"><span>{{ t(text.UI_TOKENS) }}</span></div></div>
+          <p class="help" id="reasoning-budget-help">{{ t(text.UI_REASONING_BUDGET_HELP) }}</p>
           <div class="toggle-row"><div><label for="metrics">{{ t(text.UI_METRICS) }}</label><p class="help" id="metrics-help">{{ t(text.UI_METRICS_HELP) }}</p></div><input id="metrics" name="metrics" type="checkbox" role="switch" aria-describedby="metrics-help"{% if settings.metrics %} checked{% endif %}></div>
           <div class="toggle-row"><div><label for="jinja">{{ t(text.UI_JINJA) }}</label><p class="help" id="jinja-help">{{ t(text.UI_JINJA_HELP) }}</p></div><input id="jinja" name="jinja" type="checkbox" role="switch" aria-describedby="jinja-help"{% if settings.jinja %} checked{% endif %}></div>
           <div class="model-settings">
