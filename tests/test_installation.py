@@ -159,7 +159,9 @@ class InstallationTests(unittest.TestCase):
     def test_install_reinstall_upgrade_and_retained_config(self):
         self.installer().apply('install')
         configuration = self.destination / 'conf/llamasrv.json'
-        self.assertEqual(json.loads(configuration.read_text()), self.values)
+        expected = {**self.values, 'llama': {
+            **self.values['llama'], 'reasoning': True, 'reasoning_budget': 1536}}
+        self.assertEqual(json.loads(configuration.read_text()), expected)
         self.assertEqual((self.destination / VERSION_MARKER).read_text(), '0.0.0\n')
         self.assertTrue(probe('127.0.0.1', self.values['network']['http']['port'],
                               components=('http', 'llm')))
@@ -179,7 +181,8 @@ class InstallationTests(unittest.TestCase):
         self.assertIn('NoNewPrivileges=true', (self.unit_dir / DService.LLM).read_text())
         self.installer().apply('install')
         settings = json.loads(configuration.read_text())
-        settings['llama'].update(mmproj=None, context_size=4096, metrics=False, jinja=False)
+        settings['llama'].update(mmproj=None, context_size=4096, metrics=False, jinja=False,
+                                 reasoning=False, reasoning_budget=2048)
         configuration.write_text(json.dumps(settings) + '\n')
         saved = configuration.read_bytes()
         user_file = self.destination / 'notes.txt'

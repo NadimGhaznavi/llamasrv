@@ -82,6 +82,11 @@ class Llama:
             arguments.append(DLlama.METRICS_OPTION)
         arguments.append(DLlama.JINJA_OPTION if settings[DLlama.JINJA]
                          else DLlama.NO_JINJA_OPTION)
+        arguments.extend((DLlama.REASONING_OPTION,
+                          DLlama.REASONING_ON if settings[DLlama.REASONING]
+                          else DLlama.REASONING_OFF,
+                          DLlama.REASONING_BUDGET_OPTION,
+                          str(settings[DLlama.REASONING_BUDGET])))
         return arguments
 
     def health(self) -> bool:

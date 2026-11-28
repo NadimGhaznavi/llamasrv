@@ -93,8 +93,11 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(headers['Content-Type'], 'text/html; charset=utf-8')
         self.assertIn(b'<html lang="en">', body)
-        for field in ('http_port', 'llm_port', 'context_size', 'metrics', 'jinja', 'model', 'mmproj'):
+        for field in ('http_port', 'llm_port', 'context_size', 'reasoning', 'reasoning_budget',
+                      'metrics', 'jinja', 'model', 'mmproj'):
             self.assertIn(f'name="{field}"'.encode(), body)
+        self.assertRegex(body, rb'id="reasoning"[^>]+role="switch"[^>]+ checked')
+        self.assertRegex(body, rb'id="reasoning_budget"[^>]+value="1536"')
         self.assertIn(b'Restart LLM', body)
         head_status, head_headers, head_body = self.request('HEAD', '/')
         self.assertEqual(head_status, 200)
@@ -114,7 +117,8 @@ class HTTPTests(unittest.TestCase):
 
     def test_update_saves_all_controls_without_restarting_and_preserves_other_settings(self):
         settings = self.controls()
-        settings.update(context_size=8196, jinja=False, metrics=False, mmproj=None)
+        settings.update(context_size=8196, jinja=False, metrics=False, mmproj=None,
+                        reasoning=False, reasoning_budget=2048)
         with patch.object(self.server.control.services, 'restart_llm') as restart:
             status, _, body = self.post('/api/configuration', settings)
             self.assertEqual(status, 200, body)
@@ -123,11 +127,30 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(saved['llama']['context_size'], 8196)
         self.assertFalse(saved['llama']['jinja'])
         self.assertFalse(saved['llama']['metrics'])
+        self.assertFalse(saved['llama']['reasoning'])
+        self.assertEqual(saved['llama']['reasoning_budget'], 2048)
         self.assertIsNone(saved['llama']['mmproj'])
         self.assertEqual(saved['llama']['binary'], self.values['llama']['binary'])
         self.assertEqual(saved['network'], self.values['network'])
         self.assertTrue(json.loads(body)['http_restart_required'])
         self.assertEqual(self.controls(), settings)
+
+    def test_saved_reasoning_settings_render_and_reach_engine_command(self):
+        for enabled, budget in ((False, 512), (True, 0), (True, -1)):
+            with self.subTest(enabled=enabled, budget=budget):
+                settings = self.controls()
+                settings.update(reasoning=enabled, reasoning_budget=budget)
+                status, _, body = self.post('/api/configuration', settings)
+                self.assertEqual(status, 200, body)
+                self.assertEqual(self.controls(), settings)
+                command = Llama(Configuration(self.configuration)).command()
+                self.assertEqual(command[command.index('--reasoning') + 1],
+                                 'on' if enabled else 'off')
+                self.assertEqual(command[command.index('--reasoning-budget') + 1], str(budget))
+                body = self.request('GET', '/')[2]
+                switch = body.split(b'id="reasoning"', 1)[1].split(b'>', 1)[0]
+                self.assertEqual(b' checked' in switch, enabled)
+                self.assertRegex(body, f'id="reasoning_budget"[^>]+value="{budget}"'.encode())
 
     def test_projector_selection_controls_image_token_floor(self):
         for projector in (None, 'projector.gguf'):
@@ -146,6 +169,10 @@ class HTTPTests(unittest.TestCase):
         original = self.configuration.read_bytes()
         for key, value in (('http_port', 0), ('llm_port', True), ('context_size', 0),
                            ('context_size', 1.5), ('jinja', 'false'), ('metrics', None),
+                           ('reasoning', 'off'), ('reasoning', 0),
+                           ('reasoning_budget', -2), ('reasoning_budget', True),
+                           ('reasoning_budget', 1.5), ('reasoning_budget', '1536'),
+                           ('reasoning_budget', None),
                            ('model', '../elsewhere.gguf'), ('mmproj', []),
                            ('llm_port', self.values['network']['http']['port'])):
             with self.subTest(key=key, value=value):
