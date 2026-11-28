@@ -25,7 +25,8 @@ class ControlPanel:
         configuration = self.read(locale)
         models, projectors = Llama(configuration).available_files()
         settings = {key: configuration.llama[key] for key in (
-            DLlama.MODEL, DLlama.MMPROJ, DLlama.CONTEXT_SIZE, DLlama.METRICS, DLlama.JINJA)}
+            DLlama.MODEL, DLlama.MMPROJ, DLlama.CONTEXT_SIZE, DLlama.REASONING,
+            DLlama.REASONING_BUDGET, DLlama.METRICS, DLlama.JINJA)}
         settings.update({DControl.HTTP_PORT: configuration.network[DNetwork.HTTP][1],
                          DControl.LLM_PORT: configuration.network[DNetwork.LLM][1]})
         return {DControl.SETTINGS: settings, DControl.MODELS: models,
@@ -35,7 +36,8 @@ class ControlPanel:
         with self.lock:
             configuration = self.read(locale)
             expected = {DControl.HTTP_PORT, DControl.LLM_PORT, DLlama.MODEL, DLlama.MMPROJ,
-                        DLlama.CONTEXT_SIZE, DLlama.METRICS, DLlama.JINJA}
+                        DLlama.CONTEXT_SIZE, DLlama.REASONING, DLlama.REASONING_BUDGET,
+                        DLlama.METRICS, DLlama.JINJA}
             if set(values) != expected:
                 raise ValueError(configuration.text(DText.UI_INVALID_SETTINGS))
             models, projectors = Llama(configuration).available_files()

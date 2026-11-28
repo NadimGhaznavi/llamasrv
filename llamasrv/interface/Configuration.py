@@ -54,6 +54,8 @@ class Configuration:
             DLlama.MODEL: DQwen.GGUF,
             DLlama.MMPROJ: DQwen.MMPROJ,
             DLlama.CONTEXT_SIZE: DQwen.CONTEXT_SIZE,
+            DLlama.REASONING: DLlama.DEFAULT_REASONING,
+            DLlama.REASONING_BUDGET: DLlama.DEFAULT_REASONING_BUDGET,
             DLlama.METRICS: DLlama.DEFAULT_METRICS,
             DLlama.JINJA: DLlama.DEFAULT_JINJA,
         }
@@ -71,7 +73,11 @@ class Configuration:
         context = self.llama[DLlama.CONTEXT_SIZE]
         if type(context) is not int or context < 1:
             raise ValueError(self.text(DText.CONFIG_INVALID_CONTEXT, setting="llama.context_size"))
-        for key in (DLlama.METRICS, DLlama.JINJA):
+        budget = self.llama[DLlama.REASONING_BUDGET]
+        if type(budget) is not int or budget < DLlama.MIN_REASONING_BUDGET:
+            raise ValueError(self.text(DText.CONFIG_INVALID_REASONING_BUDGET,
+                                       setting=f"{DLlama.SECTION}.{DLlama.REASONING_BUDGET}"))
+        for key in (DLlama.METRICS, DLlama.JINJA, DLlama.REASONING):
             if type(self.llama[key]) is not bool:
                 raise ValueError(self.text(DText.CONFIG_INVALID_BOOL, setting=f"llama.{key}"))
 

@@ -16,6 +16,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28 @ 16:56
+
+### Summary
+
+Control model thinking from the web panel with a reasoning switch and a
+configurable token budget, defaulting to 1536 tokens.
+
+### Added
+
+- Save reasoning on/off and its token budget through the control panel, then
+  apply them with Restart LLM. Existing configurations default to reasoning on
+  with a 1536-token budget; budgets also support -1 (unrestricted) and 0 (end
+  thinking immediately). Validate inputs and pass both options to llama.cpp.
+
 ## [0.3.4] - 2026-11-20 @ 19:46
 
 ### Summary

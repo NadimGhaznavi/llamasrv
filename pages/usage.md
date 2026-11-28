@@ -15,6 +15,11 @@ LlamaSrv separates **service control** from **inference**. The web panel manages
 
 Open `http://HOST:51000/`. Choose a provisioned GGUF model and optional vision projector, adjust the context size and ports, or enable metrics and Jinja chat templates.
 
+**Enable reasoning** switches model thinking on or off (default: on).
+**Reasoning budget** defaults to **1536 tokens**. Set a token limit, use `-1`
+for unrestricted thinking, or `0` to end thinking immediately. The budget is
+retained when reasoning is off.
+
 **Update** saves configuration without restarting the services. **Restart LLM** applies saved inference settings. Changing the control-panel port requires an HTTP-service restart.
 
 ## Switch models
@@ -57,6 +62,11 @@ Settings live in `/opt/prod/llamasrv/conf/llamasrv.json` and survive upgrades. F
 ```
 
 If you edit an existing file, keep your other settings and change only the fields you need. The selected GGUF must already exist in `model_dir` (default `/opt/prod/models`).
+
+The `llama` settings also accept `"reasoning": true` (or `false`) and
+`"reasoning_budget": 1536`. Existing files without these fields use the defaults.
+The launcher passes these as `--reasoning on|off` and `--reasoning-budget N`;
+the installed llama.cpp build must support both options.
 
 ## Query the model
 

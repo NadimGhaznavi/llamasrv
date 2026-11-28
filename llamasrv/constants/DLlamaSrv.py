@@ -3,11 +3,11 @@ from typing import Final
 
 class DLlamaSrv:
     NAME: Final[str] = "LlamaSrv"
-    VERSION: Final[str] = "0.3.4"
+    VERSION: Final[str] = "0.4.0"
     CMDB_TYPE: Final[str] = "application"
     CMDB_SUBTYPE: Final[str] = "Application"
     CMDB_SUPPLIER: Final[str] = "Nadim-Daniel"
-    CMDB_CODENAME: Final[str] = "Sun"
+    CMDB_CODENAME: Final[str] = "Alushta"
     CMDB_COMPONENTS = (("configuration", "conf"),)
     CMDB_DATABASES = ()
     # Declare every owned listener; runtime defaults must use these bindings.
