@@ -6,8 +6,6 @@ language_name: English
 translation_key: llamasrv-changelog
 ---
 
-# Changelog
-
 All changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
@@ -15,6 +13,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
+
+### Summary
+
+The redesigned guides walk you from a fresh Linux host to your first prompt.
+BMForge v0.39.3 connects the Unified Process diagrams and tests to the release review.
+
+### Added
+
+- Added an editable architecture diagram and current control panel screenshots.
+  The usage guide shows how to check which model is serving after a restart.
+  New tests check guide links and rebuild the diagram from its source.
+- Pinned Checkpoint 0.2.0 and updated the native release script to require
+  a review of the exact commit before publication. It checks again after
+  confirmation so a later commit cannot reuse an earlier review.
+- Documented the single-model inference platform, its deployment and its
+  acceptance cases. Added an offline viewer using BMUml 1.2.0 and included
+  the library in installation and upgrade checks. New tests check links,
+  scenario coverage in diagrams and message order within guarded branches.
+- Pinned Graphics 0.1.0, DL 0.4.0, UP Docs 0.9.0 and Testing 0.3.0.
+  Started tracking LlamaSrv tasks in DevLog.
+
+### Changed
+
+- Adopted the Bear & Moose theme with shortcuts for setup, model switching
+  and client requests. Kept existing guide URLs, added section navigation
+  and excluded application files and internal documentation from Pages.
+- Updated the project manager and all six pinned skills, including GitHub Pages
+  0.2.0, HTTP 0.6.0 and Installation 0.6.0. Update checks now identify which
+  source files changed and which skills use them.
 
 ## [0.4.0] - 2026-11-28 @ 16:56
 
@@ -234,5 +261,5 @@ operator-owned runtime settings survive installation and upgrades.
 
 ---
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Documentation index]({{ '/' | relative_url }})
 

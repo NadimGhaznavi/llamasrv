@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LlamaSrv · Unified Process</title>
+<link rel="stylesheet" href="$stylesheet">
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1550px; background:#0b1220; color:#edf3fb; font:16px/1.5 system-ui,sans-serif; padding:18px 3vw }
+header, footer, .controls { display:flex; gap:16px; align-items:center; flex-wrap:wrap }
+header { margin-bottom:20px }
+h1 { font-size:1.4rem; margin:0 }
+h2 { font-size:1.12rem; line-height:1.35; margin:10px 0 }
+p { margin:6px 0 16px }
+aside strong { color:#ffb568; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase }
+header p, footer { color:#b9c8dc; font-size:.88rem; margin:0 }
+a { color:#93d9ff; text-underline-offset:4px }
+.controls { margin-left:auto }
+select { background:#18273e; color:inherit; padding:10px; border:1px solid #506580; border-radius:7px; font:inherit; max-width:100%; min-width:0 }
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(270px,25%); border:1px solid #34485f; border-radius:12px; overflow:hidden }
+#diagram { height:clamp(570px,76vh,940px); min-width:0 }
+aside { background:#142135; padding:24px; border-left:1px solid #34485f }
+footer { margin:16px 0; justify-content:space-between }
+@media(max-width:850px){main {grid-template-columns:minmax(0,1fr)} .controls {margin-left:0; width:100%} #diagram {height:65vh} }
+@media(max-width:540px){#diagram .bmu-bar {flex-wrap:wrap} #diagram .bmu-title {width:100%} }
+</style>
+<header>
+<img src="../../llamasrv/server/static/logo.png" alt="" width="54" height="54">
+<div><h1>LlamaSrv · Unified Process</h1><p>One local model shared by multiple applications</p></div>
+<div class="controls"><label for="views">View</label><select id="views"></select></div>
+</header>
+<main>
+<div id="diagram"></div>
+<aside aria-live="polite">
+<strong id="category">Scenario</strong><h2 id="name"></h2>
+<p id="main"></p><strong id="other">Alternative</strong><p id="exception"></p>
+<a href="../up/README.md" id="record">Read scenario source</a>
+</aside>
+</main>
+<footer><span>Use arrow keys and Enter to select · F to fit · R to reset</span>
+<a id="source">Diagram source</a><a href="../up/README.md">Scenario index</a></footer>
+<script type="application/json" id="model">$model</script>
+$scripts
+<script>
+const {diagrams, goals} = JSON.parse(document.getElementById("model").textContent);
+const el = id => document.getElementById(id);
+let diagram;
+function describe(item) {
+  const id = item?.modelId, goal = goals[id];
+  el("category").textContent = goal ? "Use case" : "Model";
+  el("name").textContent = goal?.title ?? item?.name ?? "Explore the diagram";
+  el("main").textContent = goal?.flows[0] ?? "Select a goal or a linked step to see its main flow and the corresponding exception.";
+  el("other").hidden = !goal;
+  el("exception").textContent = goal?.flows[1] ?? "";
+  el("record").hidden = !goal;
+  if (goal) el("record").href = "../up/" + id + ".md";
+}
+function show(index) {
+  const {view,source} = diagrams[index];
+  el("source").href = "../up/" + source;
+  const refs = bmuml.references(view);
+  if (diagram) diagram.update(view);
+  else {
+    diagram = bmuml.render("#diagram", view);
+    diagram.on("select", describe);
+    // BMUml resets its camera when the toolbar or diagram area resizes.
+    new ResizeObserver(() => diagram.fit()).observe(el("diagram").querySelector('[role="listbox"]'));
+  }
+  const first = refs.find(ref => goals[ref.modelId]);
+  diagram.select(first?.id ?? null);
+  diagram.fit();
+  describe(first);
+}
+diagrams.forEach(({view}, i) => el("views").add(new Option(view.title,i)));
+el("views").addEventListener("change", event => show(event.target.selectedIndex));
+show(0);
+</script>
+</html>

@@ -231,6 +231,11 @@ class InstallationTests(unittest.TestCase):
         hidden = self.base / 'hidden-checkout'
         self.checkout.rename(hidden)
         try:
+            subprocess.run([
+                str(self.destination / '.venv/bin/python'), '-I', '-c',
+                'import bmuml; assert bmuml.__version__ == "1.2.0"; '
+                'assert all(p.is_file() for p in (bmuml.STYLESHEET, *bmuml.SCRIPTS))'],
+                cwd=self.destination, check=True, timeout=5)
             result = subprocess.run([
                 str(self.destination / '.venv/bin/python'), '-B', '-m', 'llamasrv.activity.RunLlama', '--config',
                 str(self.destination / 'conf/llamasrv.json'), '--check'],

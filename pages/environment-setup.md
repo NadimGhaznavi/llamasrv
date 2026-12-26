@@ -1,8 +1,6 @@
 ---
 title: "Prepare the Host"
-layout: single
-classes: wide
-author_profile: true
+toc: true
 lang: en
 locale: en-US
 language_name: English
@@ -86,6 +84,8 @@ python3 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-Next, [install a model]({{ site.baseurl }}{% link pages/models.md %}).
+[Next · Install a model]({{ '/pages/models/' | relative_url }}){: .btn}
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+---
+
+[Documentation index]({{ '/' | relative_url }})
