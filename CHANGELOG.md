@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-26 @ 05:22
+
 ### Summary
 
 The redesigned guides walk you from a fresh Linux host to your first prompt.
