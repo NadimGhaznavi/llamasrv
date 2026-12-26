@@ -1,16 +1,13 @@
 ---
 title: "Install LlamaSrv"
-layout: single
-classes: wide
-author_profile: true
 lang: en
 locale: en-US
 language_name: English
 translation_key: llamasrv-installation
 ---
 
-For a first installation, [prepare the host]({{ site.baseurl }}{% link pages/environment-setup.md %})
-and [install the default 4B model]({{ site.baseurl }}{% link pages/models.md %}).
+For a first installation, [prepare the host]({{ '/pages/environment-setup/' | relative_url }})
+and [install the default 4B model]({{ '/pages/models/' | relative_url }}).
 The installer checks for these files:
 
 - `/opt/prod/llama.cpp/bin/llama-server`
@@ -47,6 +44,9 @@ Open `http://HOST:51000/` to manage LlamaSrv. Both services bind to all IPv4
 interfaces by default. Restrict port `51000` to trusted hosts because the
 control panel has no login.
 
-[Using LlamaSrv]({{ site.baseurl }}{% link pages/usage.md %})
+[Send your first prompt]({{ '/pages/usage/' | relative_url }}#query-the-model){: .btn}
+[Explore the control panel]({{ '/pages/usage/' | relative_url }}#control-panel)
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+---
+
+[Documentation index]({{ '/' | relative_url }})

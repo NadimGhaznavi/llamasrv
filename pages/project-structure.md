@@ -1,15 +1,29 @@
 ---
-title: "Project Structure"
-layout: single
-classes: wide
-author_profile: true
+title: "Architecture and project structure"
 lang: en
 locale: en-US
 language_name: English
 translation_key: llamasrv-development
 ---
 
-LlamaSrv has two independent processes. The HTTP service manages configuration and systemd controls; the inference service launches llama.cpp with the selected model. Applications connect directly to the inference endpoint, without going through the web interface.
+Two systemd services share one configuration file. Operators use the control
+panel on port `51000`. Applications send prompts directly to `llama-server`
+on port `51001`. Both ports are configurable.
+
+[![The control panel saves settings and asks systemd to restart inference. Applications query the active model directly.]({{ '/pages/images/architecture.en.svg' | relative_url }})]({{ '/pages/images/architecture.en.svg' | relative_url }})
+
+[Open the full-size diagram]({{ '/pages/images/architecture.en.svg' | relative_url }})
+
+## When does a new model take over?
+
+**Update** saves the selection to `llamasrv.json`. The current model keeps
+serving requests. **Restart LLM** asks systemd to restart `llamasrv-llm`
+while `llamasrv-http` stays up. At launch, the inference service reads the
+file and starts `llama-server` with the saved options.
+
+A restart can be accepted while the new model is still loading.
+[Check readiness and confirm the model]({{ '/pages/usage/' | relative_url }}#switch-models)
+before sending requests.
 
 ## Application structure
 
@@ -46,8 +60,8 @@ python3 -m venv .venv
 
 Installation tests also expect Linux tools such as Bash, `systemd-analyze`, and `visudo`; they simulate systemd operations. Engineering conventions are pinned under `.agents/` using BMForge skills.
 
-For deployment, see [Install LlamaSrv]({{ site.baseurl }}{% link pages/install.md %}).
+For deployment, see [Install LlamaSrv]({{ '/pages/install/' | relative_url }}).
 
 ---
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Documentation index]({{ '/' | relative_url }})

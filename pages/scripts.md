@@ -1,8 +1,5 @@
 ---
 title: "Install, Upgrade, Uninstall"
-layout: single
-classes: wide
-author_profile: true
 lang: en
 locale: en-US
 language_name: English
@@ -13,14 +10,14 @@ The LlamaSrv repository includes three service-lifecycle scripts. Run them from 
 
 | Task | Guide | Command |
 | --- | --- | --- |
-| First installation | [Install]({{ site.baseurl }}{% link pages/install.md %}) | `sudo ./scripts/install.sh` |
-| Existing installation | [Upgrade]({{ site.baseurl }}{% link pages/upgrade.md %}) | `sudo ./scripts/upgrade.sh` |
-| Removal | [Uninstall]({{ site.baseurl }}{% link pages/uninstall.md %}) | `sudo ./scripts/uninstall.sh` |
+| First installation | [Install]({{ '/pages/install/' | relative_url }}) | `sudo ./scripts/install.sh` |
+| Existing installation | [Upgrade]({{ '/pages/upgrade/' | relative_url }}) | `sudo ./scripts/upgrade.sh` |
+| Removal | [Uninstall]({{ '/pages/uninstall/' | relative_url }}) | `sudo ./scripts/uninstall.sh` |
 
 Each script supports `--check` to validate without making changes, and `--help` for command usage.
 
-For models, configuration, and runtime controls, see [Using LlamaSrv]({{ site.baseurl }}{% link pages/usage.md %}).
+For models, configuration, and runtime controls, see [Using LlamaSrv]({{ '/pages/usage/' | relative_url }}).
 
 ---
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Documentation index]({{ '/' | relative_url }})

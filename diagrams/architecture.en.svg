@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1536 1024" xml:lang="en">
+  <title>Control and inference</title>
+  <desc>The operator uses the control panel on port 51000 to save settings and request an inference restart through systemd. The inference service reads the saved settings at launch. Applications send prompts directly to llama-server on port 51001. Both ports are configurable.</desc>
+  <g id="host">
+    <rect class="group" x="536" y="185" width="956" height="622" rx="32"/>
+    <text x="574" y="236">Linux host</text>
+    <text class="note" x="1454" y="235" text-anchor="end">Default ports</text>
+  </g>
+  <g id="callers" text-anchor="middle">
+    <rect class="external" x="44" y="270" width="302" height="190" rx="26"/>
+    <use xlink:href="#person" x="163" y="288" width="64" height="64"/>
+    <text x="195" y="394">Operator</text>
+    <text class="note" x="195" y="434">Web browser</text>
+    <rect class="external" x="44" y="580" width="302" height="190" rx="26"/>
+    <use xlink:href="#code" x="163" y="598" width="64" height="64"/>
+    <text x="195" y="704">Applications</text>
+    <text class="note" x="195" y="744">R3el, ND3G</text>
+  </g>
+  <g id="listeners" text-anchor="middle">
+    <rect class="internal" x="574" y="270" width="360" height="190" rx="26"/>
+    <use xlink:href="#agent" x="722" y="288" width="64" height="64"/>
+    <text x="754" y="394">Control panel</text>
+    <text class="note" x="754" y="434">llamasrv-http</text>
+    <rect class="internal" x="574" y="580" width="360" height="190" rx="26"/>
+    <use xlink:href="#server" x="722" y="598" width="64" height="64"/>
+    <text x="754" y="704">Inference service</text>
+    <text class="note" x="754" y="744">Runs llama-server</text>
+  </g>
+  <g id="configuration" text-anchor="middle">
+    <rect class="internal" x="1148" y="324" width="307" height="392" rx="26"/>
+    <use xlink:href="#book" x="1269" y="368" width="64" height="64"/>
+    <text x="1301" y="478">Settings</text>
+    <text class="note" x="1301" y="520">llamasrv.json</text>
+    <path class="divider" d="M1180 551H1423"/>
+    <text class="note" x="1301" y="598">Model file</text>
+    <text class="note" x="1301" y="637">Vision projector</text>
+    <text class="note" x="1301" y="676">Launch options</text>
+  </g>
+  <g id="requests" text-anchor="middle">
+    <path class="link" d="M352 365H564"/>
+    <text class="label" x="440" y="341">HTTP</text>
+    <text class="label" x="440" y="407">51000</text>
+    <path class="link" d="M352 675H564"/>
+    <text class="label" x="440" y="651">HTTP</text>
+    <text class="label" x="440" y="717">51001</text>
+    <path class="link" d="M940 365H1138"/>
+    <text class="label" x="1041" y="341">Save</text>
+    <path class="link" d="M940 675H1138"/>
+    <text class="label" x="1041" y="611">Read at</text>
+    <text class="label" x="1041" y="651">launch</text>
+    <path class="link" d="M754 466V570"/>
+    <text class="label" x="778" y="527" text-anchor="start">Restart via systemd</text>
+  </g>
+</svg>

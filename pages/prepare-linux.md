@@ -1,14 +1,15 @@
 ---
 title: "Prepare Linux"
-layout: single
-classes: wide
-author_profile: true
 lang: en
 locale: en-US
 language_name: English
 translation_key: llamasrv-prepare-linux
 ---
 
-[Install dependencies]({{ site.baseurl }}{% link pages/environment-setup.md %}#1-install-dependencies)
+Start with Debian 13. For an NVIDIA build, check that the driver and CUDA toolkit support your GPU before compiling llama.cpp.
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Install dependencies]({{ '/pages/environment-setup/' | relative_url }}#1-install-dependencies)
+
+---
+
+[Documentation index]({{ '/' | relative_url }})
