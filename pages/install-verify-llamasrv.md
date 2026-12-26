@@ -1,14 +1,15 @@
 ---
 title: "Install and verify LlamaSrv"
-layout: single
-classes: wide
-author_profile: true
 lang: en
 locale: en-US
 language_name: English
 translation_key: llamasrv-install-verify
 ---
 
-[Install and verify LlamaSrv]({{ site.baseurl }}{% link pages/install.md %})
+Have the llama-server binary, default model and vision projector ready. After installation, check both the control panel and inference endpoints.
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Install and verify LlamaSrv]({{ '/pages/install/' | relative_url }})
+
+---
+
+[Documentation index]({{ '/' | relative_url }})

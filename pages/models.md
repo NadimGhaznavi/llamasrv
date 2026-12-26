@@ -1,8 +1,6 @@
 ---
 title: "Install a Model"
-layout: single
-classes: wide
-author_profile: true
+toc: true
 lang: en
 locale: en-US
 language_name: English
@@ -18,7 +16,7 @@ after deployment.
 | Qwen3.5-4B (default) | [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B) | `12288` |
 | Qwen3.5-9B | [`Qwen/Qwen3.5-9B`](https://huggingface.co/Qwen/Qwen3.5-9B) | `16384` for a trial, lower if memory is tight |
 
-For conversion, use the [llama.cpp build and converter]({{ site.baseurl }}{% link pages/environment-setup.md %})
+For conversion, use the [llama.cpp build and converter]({{ '/pages/environment-setup/' | relative_url }})
 under `/opt/dev/llama.cpp`. Allow room for the download, BF16 intermediate,
 and finished files. For 9B, budget at least 80 GiB across `/opt/dev` and
 `/opt/prod`.
@@ -68,11 +66,13 @@ sudo install -m 0644 "$build_dir/quantized/$model-Q4_K_M.gguf" \
   "$build_dir/quantized/mmproj-$model-F16.gguf" /opt/prod/models/
 ```
 
-On a new host, [install LlamaSrv]({{ site.baseurl }}{% link pages/install.md %}).
-On an existing server, [switch models]({{ site.baseurl }}{% link pages/usage.md %}#switch-models).
+On a new host, [install LlamaSrv]({{ '/pages/install/' | relative_url }}).
+On an existing server, [switch models]({{ '/pages/usage/' | relative_url }}#switch-models).
 
 To document another model supported by this conversion recipe, add its source
 repo and starting context to the table. For a text-only model, skip the projector
 conversion and copy only the language GGUF.
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+---
+
+[Documentation index]({{ '/' | relative_url }})

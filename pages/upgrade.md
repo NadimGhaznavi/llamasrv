@@ -1,8 +1,5 @@
 ---
 title: "Upgrade LlamaSrv"
-layout: single
-classes: wide
-author_profile: true
 lang: en
 locale: en-US
 language_name: English
@@ -29,8 +26,8 @@ sudo journalctl -u llamasrv-llm.service -u llamasrv-http.service -n 100 --no-pag
 curl --fail http://127.0.0.1:51000/health
 ```
 
-For a new host, start with [Install LlamaSrv]({{ site.baseurl }}{% link pages/install.md %}).
+For a new host, start with [Install LlamaSrv]({{ '/pages/install/' | relative_url }}).
 
 ---
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Documentation index]({{ '/' | relative_url }})

@@ -31,7 +31,7 @@ VENV_DIR = ".venv"
 # Use the host interpreter, never an activated development checkout venv.
 SYSTEM_PYTHON = "/usr/bin/python3"
 # Adapt to the deployed application's service/client imports when enabling deployment.
-RUNTIME_IMPORTS = ("llamasrv.server.LlamaSrvServer", "llamasrv.activity.RunLlama", "jinja2")
+RUNTIME_IMPORTS = ("llamasrv.server.LlamaSrvServer", "llamasrv.activity.RunLlama", "jinja2", "bmuml")
 MANIFEST = ".installation-manifest.json"
 VERSION_MARKER = ".deployment-version"
 SERVICE_UNITS = "service_units"

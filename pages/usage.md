@@ -1,19 +1,21 @@
 ---
 title: "Using LlamaSrv"
-layout: single
-classes: wide
-author_profile: true
+toc: true
 lang: en
 locale: en-US
 language_name: English
 translation_key: llamasrv-usage
 ---
 
-LlamaSrv separates **service control** from **inference**. The web panel manages the process; applications call the shared `llama-server` endpoint.
+Use the browser to manage the server on port `51000`. Applications send
+prompts to port `51001`. Replace `HOST` with your server name or IP address
+and use your configured ports if you changed the defaults.
 
 ## Control panel
 
-Open `http://HOST:51000/`. Choose a provisioned GGUF model and optional vision projector, adjust the context size and ports, or enable metrics and Jinja chat templates.
+Open `http://HOST:51000/` on a trusted network. Choose a provisioned GGUF model and optional vision projector, adjust the context size and ports, or enable metrics and Jinja chat templates.
+
+[View the configuration screen]({{ '/pages/images/configuration.png' | relative_url }})
 
 **Enable reasoning** switches model thinking on or off (default: on).
 **Reasoning budget** defaults to **1536 tokens**. Set a token limit, use `-1`
@@ -24,23 +26,29 @@ retained when reasoning is off.
 
 ## Switch models
 
-[Deploy the model files]({{ site.baseurl }}{% link pages/models.md %}), then open
+[Deploy the model files]({{ '/pages/models/' | relative_url }}), then open
 the control panel at `http://HOST:51000/`.
 
 1. Select the GGUF in **Model** and its matching file in **Vision projector**.
    Choose **None** for a text-only model.
 2. Set **Context size** for the model and the available memory.
-3. Click **Update**, then **Restart LLM** and confirm.
+3. Click **Update**. Reload the panel to check the saved selection.
+4. When you can interrupt inference for all clients, click **Restart LLM** and confirm.
+
+[![The model selector pairs Qwen3.5-4B with its vision projector. Update and Restart LLM are separate actions.]({{ '/pages/images/model-selection.png' | relative_url }})]({{ '/pages/images/configuration.png' | relative_url }})
 
 Selecting a vision projector automatically sets a minimum of 1024 tokens per
 image to support accurate grounding with Qwen vision models. Choosing **None**
 omits this option. Larger image token budgets can increase processing time and
 memory use.
 
-When inference is ready, confirm the selected model. For a vision model, check
+A restart acknowledgement only means systemd accepted the request. Wait
+for `/health` to return HTTP 200, then confirm the active model with
+`/v1/models`. For a vision model, check
 that `/props` shows `"vision": true` under `modalities`.
 
 ```sh
+curl -fsS http://127.0.0.1:51001/health
 curl -fsS http://127.0.0.1:51001/v1/models
 curl -fsS http://127.0.0.1:51001/props
 ```
@@ -70,7 +78,8 @@ the installed llama.cpp build must support both options.
 
 ## Query the model
 
-Independent applications such as R3el and ND3G send requests to port `51001`. For example:
+Run these commands on the server. First read the active model ID, then
+replace the example ID in the chat request with the one you received.
 
 ```sh
 curl http://127.0.0.1:51001/v1/models
@@ -83,7 +92,8 @@ curl http://127.0.0.1:51001/v1/chat/completions \
   }'
 ```
 
-Use the model identifier returned by llama.cpp's `/v1/models` in the chat request.
+Clients such as R3el and ND3G share this [inference service]({{ '/pages/project-structure/' | relative_url }}).
+After a model switch, check the ID again.
 
 ## Check status
 
@@ -105,4 +115,4 @@ The control panel has no authentication. Keep port `51000` on a trusted network.
 
 ---
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Documentation index]({{ '/' | relative_url }})

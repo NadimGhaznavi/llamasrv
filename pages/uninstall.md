@@ -1,8 +1,5 @@
 ---
 title: "Uninstall LlamaSrv"
-layout: single
-classes: wide
-author_profile: true
 lang: en
 locale: en-US
 language_name: English
@@ -21,8 +18,8 @@ Uninstall stops and disables both services, removes LlamaSrv-owned systemd units
 
 **Retained:** `/opt/prod/llamasrv/conf/llamasrv.json`, external llama.cpp and model files, the `llamasrv` system account, and any unowned files. Uninstall does not purge data.
 
-If retained files remain, `/opt/prod/llamasrv/` may remain. A later [reinstallation]({{ site.baseurl }}{% link pages/install.md %}) can reuse the saved settings.
+If retained files remain, `/opt/prod/llamasrv/` may remain. A later [reinstallation]({{ '/pages/install/' | relative_url }}) can reuse the saved settings.
 
 ---
 
-[Documentation index]({{ site.baseurl }}{% link index.md %})
+[Documentation index]({{ '/' | relative_url }})
